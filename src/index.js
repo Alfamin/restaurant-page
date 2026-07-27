@@ -1,5 +1,18 @@
-import { homeModuleRender } from "./homeModule.js";
+import { homeModuleRender } from './homeModule.js';
+import { addItem, menuRender } from './menuModule.js';
+import koobide from './stuff/koobide.webp';
+import zereahkPolo from './stuff/zereahkPolo.webp';
+import ghormeSabzi from './stuff/ghormeSabzi.jpg';
+import gheymeh from './stuff/gheymeh.jpg';
+import './styles.css';
 
+const homeBtn = document.getElementById('home-btn');
+const menuBtn = document.getElementById('menu-btn');
 
+addItem('Koobide', 'Grilled ground beef and onion kebab.', 12, koobide);
+addItem('Zereshk Polo', 'Saffron rice with barberries, served with chicken.', 14, zereahkPolo);
+addItem('Ghorme Sabzi', 'Herb stew with kidney beans and lamb.', 13, ghormeSabzi);
+addItem('Gheymeh', 'Split pea and lamb stew with crispy potato topping.', 13, gheymeh);
 
-homeModuleRender()
+homeBtn.addEventListener('click', homeModuleRender);
+menuBtn.addEventListener('click', menuRender);
