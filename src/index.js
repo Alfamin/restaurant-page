@@ -31,6 +31,21 @@ addItem(
   gheymeh
 );
 
-homeBtn.addEventListener('click', homeModuleRender);
-menuBtn.addEventListener('click', menuRender);
-aboutBtn.addEventListener('click', aboutRender);
+const navBtns = [homeBtn, menuBtn, aboutBtn];
+function setActive(btn) {
+  navBtns.forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+homeBtn.addEventListener('click', () => {
+  homeModuleRender();
+  setActive(homeBtn);
+});
+menuBtn.addEventListener('click', () => {
+  menuRender();
+  setActive(menuBtn);
+});
+aboutBtn.addEventListener('click', () => {
+  aboutRender();
+  setActive(aboutBtn);
+});
